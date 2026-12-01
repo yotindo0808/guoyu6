@@ -296,6 +296,9 @@ idx = s.rindex("</body>")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stu_chars_patch
 s = stu_chars_patch.apply(s)
+# 學生模式「老師」按鈕移到上方、可用課文密碼解除，見 stuexit_patch.py
+import stuexit_patch
+s = stuexit_patch.apply(s)
 # 平板浮動鍵盤：只改變高度時不重畫有作答框的卡片
 _KB_OLD = 'window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(refit, 250); });'
 _KB_NEW = 'let rzW = innerWidth; window.addEventListener("resize", () => { clearTimeout(rzT); /* 平板浮動鍵盤跳出或收起只改變高度：卡片有作答框時不重畫，避免鍵盤縮回、打好的字被清掉 */ const wChg = Math.abs(innerWidth - rzW) > 40; rzW = innerWidth; const ae = document.activeElement; const typing = ae && (ae.matches("input, textarea, [contenteditable]") && !ae.matches("[type=button],[type=radio],[type=checkbox]")); if (!wChg && (typing || host.querySelector("input:not([type=button]):not([type=radio]):not([type=checkbox]), textarea, [contenteditable=true]"))) return; rzT = setTimeout(refit, 250); });'
