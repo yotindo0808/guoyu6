@@ -17,6 +17,7 @@ BPMF = 'ㄅ注音芫荽'
 RED = RGBColor(0xC0, 0x00, 0x00)
 GRAY = RGBColor(0x40, 0x40, 0x40)
 ZY = {c['ch']: c['zy'] for row in D['shapeRows'] if row != 'PAGEBREAK' for g in row for c in g['chars']}
+ZY.update(D.get('zyExtra', {}))   # 不在部件帶字裡的字（例如只在綜合練習出現的形近字）
 NUMS = '１２３４５６７８９'
 SUB = '⑴⑵⑶⑷'
 
