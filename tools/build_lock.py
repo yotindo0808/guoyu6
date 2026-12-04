@@ -179,12 +179,12 @@ const SHEETS = __SHEETS__;
 tabB5 = function (body) {
   const c = card("紙本學習單", "", "");
   c.append(el("p", { class: "hint" }, "🔒 生字講義有彩色生字圖，需要課文密碼。其他學習單不需要密碼：PDF 可以直接列印，Word／PowerPoint 可以自己修改。"));
-  const sel = el("select", { class: "tsel" }); LIST.filter(([id]) => LESSONS[id]).forEach(([id, n]) => sel.append(el("option", { value: id }, n)));
+  const sel = el("select", { class: "tsel" }); LIST.filter(([id]) => LESSONS[id] || SHEETS[id]).forEach(([id, n]) => sel.append(el("option", { value: id }, n)));
   sel.value = LESSONS[cur.lesson] ? cur.lesson : sel.value;
   const wrap = el("div", { class: "tscroll" });
   const link = (f, label, name) => f ? `<a class="btn shb" href="${f}" download="${name}">${label}</a>` : "";
   const draw = () => {
-    const id = sel.value, no = plainText(LESSONS[id].no), S = SHEETS[id] || {};
+    const id = sel.value, no = LESSONS[id] ? plainText(LESSONS[id].no) : (LIST.find(x => x[0] === id) || ["", ""])[1].split("　")[0], S = SHEETS[id] || {};
     const row = (n, paper, stu, tch, edit) => `<tr><td>${n}</td><td>${paper}</td><td>${stu}</td><td>${tch}</td><td>${edit}</td></tr>`;
     const wip = '<span class="hint">製作中</span>';
     const one = (k, n, paper) => { const x = S[k]; if (!x) return row(n, paper, wip, "—", "—");
@@ -193,9 +193,9 @@ tabB5 = function (body) {
         [link(x.doc, x.doc && x.doc.endsWith(".pptx") ? "PowerPoint" : "Word", `${no}_${n}${x.doc ? x.doc.slice(x.doc.lastIndexOf(".")) : ""}`),
          link(x.tdoc, x.tdoc && x.tdoc.endsWith(".pptx") ? "教師版 PowerPoint" : "教師版 Word", `${no}_${n}_教師版${x.tdoc ? x.tdoc.slice(x.tdoc.lastIndexOf(".")) : ""}`)].filter(Boolean).join(" ") || "—"); };
     wrap.innerHTML = `<table class="ttable"><thead><tr><th>學習單</th><th>紙張</th><th>學生版</th><th>教師版</th><th>可編輯檔</th></tr></thead><tbody>
-      <tr><td>🔒 生字講義</td><td>B5</td><td><button type="button" class="btn solid shb" id="b5go">下載</button></td><td>—</td><td>—</td></tr>
+      ${LESSONS[id] ? '<tr><td>🔒 生字講義</td><td>B5</td><td><button type="button" class="btn solid shb" id="b5go">下載</button></td><td>—</td><td>—</td></tr>' : '<tr><td>🔒 生字講義</td><td>B5</td><td><span class="hint">網站做好這一課後提供</span></td><td>—</td><td>—</td></tr>'}
       ${one("words", "詞語選詞填寫", "A4")}${one("zx", S.zxp ? "字音字形學習單（上課用）" : "字音字形講義", "B5")}${S.zxp ? one("zxp", "字音字形綜合練習", "B5") : ""}${one("jx", "句型練習單（直書）", "B5")}</tbody></table>`;
-    wrap.querySelector("#b5go").onclick = () => { L = LESSONS[sel.value]; openPrint(); };
+    const bg = wrap.querySelector("#b5go"); if (bg) bg.onclick = () => { L = LESSONS[sel.value]; openPrint(); };
   };
   sel.onchange = draw; draw();
   c.append(tools(sel), wrap); body.append(c);

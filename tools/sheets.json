@@ -13,6 +13,12 @@
   }
  },
  "8": {
+  "words": {
+   "pdf": "sheets/8/words.pdf",
+   "tpdf": "sheets/8/words_teacher.pdf",
+   "doc": "sheets/8/words.docx",
+   "tdoc": "sheets/8/words_teacher.docx"
+  },
   "jx": {
    "pdf": "sheets/8/jx.pdf",
    "tpdf": "sheets/8/jx_teacher.pdf",
@@ -33,6 +39,12 @@
   }
  },
  "9": {
+  "words": {
+   "pdf": "sheets/9/words.pdf",
+   "tpdf": "sheets/9/words_teacher.pdf",
+   "doc": "sheets/9/words.docx",
+   "tdoc": "sheets/9/words_teacher.docx"
+  },
   "jx": {
    "pdf": "sheets/9/jx.pdf",
    "tpdf": "sheets/9/jx_teacher.pdf",
@@ -50,6 +62,84 @@
    "tpdf": "sheets/9/zxp_teacher.pdf",
    "doc": "sheets/9/zxp.docx",
    "tdoc": "sheets/9/zxp_teacher.docx"
+  }
+ },
+ "10": {
+  "words": {
+   "pdf": "sheets/10/words.pdf",
+   "tpdf": "sheets/10/words_teacher.pdf",
+   "doc": "sheets/10/words.docx",
+   "tdoc": "sheets/10/words_teacher.docx"
+  },
+  "jx": {
+   "pdf": "sheets/10/jx.pdf",
+   "tpdf": "sheets/10/jx_teacher.pdf",
+   "doc": "sheets/10/jx.pptx",
+   "tdoc": "sheets/10/jx_teacher.pptx"
+  },
+  "zx": {
+   "pdf": "sheets/10/zx.pdf",
+   "tpdf": "sheets/10/zx_teacher.pdf",
+   "doc": "sheets/10/zx.docx",
+   "tdoc": "sheets/10/zx_teacher.docx"
+  },
+  "zxp": {
+   "pdf": "sheets/10/zxp.pdf",
+   "tpdf": "sheets/10/zxp_teacher.pdf",
+   "doc": "sheets/10/zxp.docx",
+   "tdoc": "sheets/10/zxp_teacher.docx"
+  }
+ },
+ "11": {
+  "words": {
+   "pdf": "sheets/11/words.pdf",
+   "tpdf": "sheets/11/words_teacher.pdf",
+   "doc": "sheets/11/words.docx",
+   "tdoc": "sheets/11/words_teacher.docx"
+  },
+  "jx": {
+   "pdf": "sheets/11/jx.pdf",
+   "tpdf": "sheets/11/jx_teacher.pdf",
+   "doc": "sheets/11/jx.pptx",
+   "tdoc": "sheets/11/jx_teacher.pptx"
+  },
+  "zx": {
+   "pdf": "sheets/11/zx.pdf",
+   "tpdf": "sheets/11/zx_teacher.pdf",
+   "doc": "sheets/11/zx.docx",
+   "tdoc": "sheets/11/zx_teacher.docx"
+  },
+  "zxp": {
+   "pdf": "sheets/11/zxp.pdf",
+   "tpdf": "sheets/11/zxp_teacher.pdf",
+   "doc": "sheets/11/zxp.docx",
+   "tdoc": "sheets/11/zxp_teacher.docx"
+  }
+ },
+ "12": {
+  "words": {
+   "pdf": "sheets/12/words.pdf",
+   "tpdf": "sheets/12/words_teacher.pdf",
+   "doc": "sheets/12/words.docx",
+   "tdoc": "sheets/12/words_teacher.docx"
+  },
+  "jx": {
+   "pdf": "sheets/12/jx.pdf",
+   "tpdf": "sheets/12/jx_teacher.pdf",
+   "doc": "sheets/12/jx.pptx",
+   "tdoc": "sheets/12/jx_teacher.pptx"
+  },
+  "zx": {
+   "pdf": "sheets/12/zx.pdf",
+   "tpdf": "sheets/12/zx_teacher.pdf",
+   "doc": "sheets/12/zx.docx",
+   "tdoc": "sheets/12/zx_teacher.docx"
+  },
+  "zxp": {
+   "pdf": "sheets/12/zxp.pdf",
+   "tpdf": "sheets/12/zxp_teacher.pdf",
+   "doc": "sheets/12/zxp.docx",
+   "tdoc": "sheets/12/zxp_teacher.docx"
   }
  }
 }
