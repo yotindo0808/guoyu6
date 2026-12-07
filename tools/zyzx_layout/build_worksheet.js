@@ -233,87 +233,6 @@ function shapeRowTable(groups, key) {
   return new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders: tableNoBorders, rows: [new TableRow({ cantSplit: true, children: cells })] });
 }
 
-
-// ---------- 一、部件帶字（橫向家族版：shapeLayout = "band"） ----------
-// 左邊是共同部件（紅色），每個字一列：其他部件 ＋ 共同部件 ＝ 國字（田字格）＋注音，右邊是兩個語詞（字格一樣大，要寫的字留白格）。
-const B_HUB = mm(25), B_LINK = mm(5), B_PART = mm(11), B_OP = mm(5.5), B_GAP = mm(3);
-const B_WORDS = CONTENT_W - B_HUB - B_LINK - B_PART * 2 - B_OP * 2 - GRID - ZY_W - B_GAP;
-const B_SPACE = mm(3.5);
-let B_BOX = null;
-function bandBox() {
-  if (B_BOX) return B_BOX;
-  let mx = 2;
-  DATA.shapeRows.forEach((row) => { if (row !== 'PAGEBREAK') row.forEach((g) => g.chars.forEach((c) => { mx = Math.max(mx, c.words.reduce((a, w) => a + [...w].length, 0)); })); });
-  B_BOX = Math.min(mm(10.5), Math.floor((B_WORDS - mm(4)) / mx));
-  return B_BOX;
-}
-function wordsHorizontal(words, target, show, key) {
-  const BW = bandBox(), SG = mm(4);
-  const cols = [], cells = [];
-  words.forEach((w, wi) => {
-    const chs = [...w]; const shade = WORD_SHADES[wi % WORD_SHADES.length];
-    chs.forEach((c, k) => {
-      const blank = c === target && !show;
-      cols.push(BW);
-      cells.push(cell(para(run(blank ? (key ? c : '') : c, { size: PT(18), color: blank ? RED : undefined }), { align: AlignmentType.CENTER }), {
-        w: BW, shade: blank ? 'FFFFFF' : shade,
-        borders: blank ? BOX(10, '595959') : { top: SOLID(4, 'B5C4A8'), bottom: SOLID(4, 'B5C4A8'), left: k === 0 ? SOLID(4, 'B5C4A8') : NONE, right: k === chs.length - 1 ? SOLID(4, 'B5C4A8') : NONE },
-        margins: { top: 0, bottom: 0, left: 0, right: 0 },
-      }));
-    });
-    if (wi < words.length - 1) { cols.push(SG); cells.push(cell(emptyP(), { w: SG })); }
-  });
-  return new Table({ width: { size: cols.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders: tableNoBorders,
-    rows: [new TableRow({ height: { value: BW, rule: HeightRule.EXACT }, children: cells })] });
-}
-function shapeBandTable(g, key) {
-  const n = g.chars.length;
-  const cols = [B_HUB, B_LINK, B_PART, B_OP, B_PART, B_OP, HALF, GRID - HALF, ZY_W, B_GAP, B_WORDS];
-  const z = { top: 0, bottom: 0, left: 0, right: 0 };
-  const rows = [];
-  const hubRows = 2 * n + (n - 1);
-  g.chars.forEach((c, i) => {
-    const filled = c.model || key;
-    const [t, b] = gridCells(c.ch, c.zy, filled, c.model ? 'model' : 'red');
-    const top = [];
-    if (i === 0) top.push(cell([para(run('共同部件', { size: PT(12), color: '404040' }), { align: AlignmentType.CENTER, after: 60 }), para(compRuns(g.comp, 40), { align: AlignmentType.CENTER })],
-      { w: B_HUB, rowSpan: hubRows, shade: SHADE_COMP, borders: BOX(8, GREEN_LINE) }));
-    top.push(cell(emptyP(), { w: B_LINK, borders: { top: NONE, left: NONE, right: NONE, bottom: SOLID(8, GREEN_LINE) }, margins: z }));
-    const partBox = (kids, o = {}) => cell(para(kids, { align: AlignmentType.CENTER }), { w: B_PART, rowSpan: 2, borders: BOX(6, o.color || LINE), shade: o.shade, margins: z });
-    const op = (t2) => cell(para(run(t2, { size: PT(16), color: '7F7F7F' }), { align: AlignmentType.CENTER }), { w: B_OP, rowSpan: 2, margins: z });
-    if (c.rad) top.push(partBox([run(c.rad, { size: PT(22) })], { shade: SHADE_RAD }), op('＋'), partBox(compRuns(g.comp, 22), { color: RED }), op('＝'));
-    else top.push(cell(para(run('部件本身', { size: PT(13), color: '595959' }), { align: AlignmentType.CENTER }), { w: B_PART * 2 + B_OP, span: 3, rowSpan: 2, borders: BOX(6), shade: SHADE_RAD, margins: z }), op('＝'));
-    top.push(...t);
-    top.push(cell(emptyP(), { w: B_GAP, rowSpan: 2, margins: z }));
-    top.push(cell(wordsHorizontal(c.words, c.ch, c.model, key), { w: B_WORDS, rowSpan: 2, margins: z }));
-    rows.push(new TableRow({ cantSplit: true, height: { value: HALF, rule: HeightRule.EXACT }, children: top }));
-    rows.push(new TableRow({ cantSplit: true, height: { value: GRID - HALF, rule: HeightRule.EXACT }, children: [cell(emptyP(), { w: B_LINK, margins: z }), ...b] }));
-    if (i < n - 1) rows.push(new TableRow({ cantSplit: true, height: { value: B_SPACE, rule: HeightRule.EXACT }, children: [cell(emptyP(), { w: CONTENT_W - B_HUB, span: cols.length - 1, margins: z })] }));
-  });
-  return new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders: tableNoBorders, rows });
-}
-function shapeBands(key) {
-  const out = []; const groups = [];
-  DATA.shapeRows.forEach((row) => { if (row !== 'PAGEBREAK') row.forEach((g) => groups.push(g)); });
-  const H = (g) => g.chars.length * GRID_MM + (g.chars.length - 1) * 3.5 + 7.5;
-  // 依原順序排，放不下的題組先留到下一頁，後面放得下的小題組往前補，減少頁面留白
-  let room = 257 - 24 - 48;   // 第一頁扣掉標題
-  const left = groups.slice(); let first = true;
-  while (left.length) {
-    let placed = false;
-    for (let k = 0; k < left.length; k++) {
-      if (H(left[k]) <= room) {
-        const g = left.splice(k, 1)[0];
-        out.push(shapeBandTable(g, key)); out.push(para(run('', { size: 8 }), { line: 200, after: 0, before: 0 }));
-        room -= H(g); placed = true; break;
-      }
-    }
-    if (!placed) { if (!first || out.length) out.push(newPage()); room = 257 - 24 - 4; if (H(left[0]) > room) { const g = left.shift(); out.push(shapeBandTable(g, key)); room -= H(g); } }
-    first = false;
-  }
-  return out;
-}
-
 // ---------- 標題 ----------
 function sectionTitle(text, note) {
   const kids = [run(text, { size: PT(18), bold: true })];
@@ -587,25 +506,19 @@ const docOf = (children) => new Document({
 
 function buildClass(key) {
   const ch = [...header('字音字形學習單', key)];
-  if (DATA.shapeLayout === 'band') {
-    ch.push(sectionTitle('一、部件帶字', '看紅色的共同部件，寫出國字和注音，再填進語詞的空格。'));
-    shapeBands(key).forEach((x) => ch.push(x));
-  } else {
-    ch.push(sectionTitle('一、部件帶字', '部首＋部件，寫出國字和注音，再完成直書語詞。'));
-    DATA.shapeRows.forEach((row) => {
-      if (row === 'PAGEBREAK') { ch.push(newPage()); return; }
-      ch.push(shapeRowTable(row, key));
-    });
-  }
+  ch.push(sectionTitle('一、部件帶字', '部首＋部件，寫出國字和注音，再完成直書語詞。'));
+  DATA.shapeRows.forEach((row) => {
+    if (row === 'PAGEBREAK') { ch.push(newPage()); return; }
+    ch.push(shapeRowTable(row, key));
+  });
   ch.push(para(run(''), { after: 120 }));
   ch.push(sectionTitle('二、多音字', '看語詞判斷讀音，在粗體字右邊的方格寫出注音。'));
   polyRows(key).forEach((x) => ch.push(x));
-  ch.push(DATA.shapeLayout === 'band' ? para(run(''), { after: 60 }) : newPage());
+  ch.push(newPage());
   ch.push(sectionTitle('三、部件擴充', '同一個部件換上其他部首，還能組成哪些字？寫出國字和注音。'));
-  if (key && DATA.shapeLayout === 'band') ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED }), { after: 60 }));
-  if (DATA.shapeLayout !== 'band') ch.push(para(run(''), { after: 80 }));
+  ch.push(para(run(''), { after: 80 }));
   expandBlocks(key).forEach((x) => ch.push(x));
-  if (key && DATA.shapeLayout !== 'band') ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED })));
+  if (key) ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED })));
   return docOf(ch);
 }
 
