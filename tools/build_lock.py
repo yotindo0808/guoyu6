@@ -39,6 +39,11 @@ for lid, L in obj.items():
     real_text = L.get("text") or []
     real_img = [c.get("img", "") for c in L.get("cards", [])]
     sealed_plain[lid] = {"text": real_text, "img": real_img}
+    xr = L.get("xread")
+    if xr and xr.get("paras"):   # 習作延伸閱讀的文章（康軒選文）也一起加密
+        sealed_plain[lid]["xread"] = xr["paras"]
+        xr["paras"] = [[f'<span class="lockp">🔒 〈{html.escape(xr.get("title", ""))}〉請翻開習作第 {xr.get("page", "")} 頁閱讀。'
+                        f'<button type="button" class="btn unlockbtn">🔑 老師解鎖</button></span>']]
     ph = []
     for n, p in enumerate(real_text):
         words, seen = [], set()
@@ -133,7 +138,7 @@ html:not(.proj) #lockbtn,html.tmode #lockbtn{display:none}
 lock_js = """
 <script id="lockjs">
 const SEALED = __SEALED__;
-const PLACEHOLDER = {}; Object.keys(LESSONS).forEach(id => { const L0 = LESSONS[id]; PLACEHOLDER[id] = { text: (L0.text || []).slice(), img: (L0.cards || []).map(c => c.img) }; });
+const PLACEHOLDER = {}; Object.keys(LESSONS).forEach(id => { const L0 = LESSONS[id]; PLACEHOLDER[id] = { text: (L0.text || []).slice(), img: (L0.cards || []).map(c => c.img), xread: L0.xread ? L0.xread.paras : null }; });
 let UNLOCKED = false;
 const ub = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
 async function deriveKey(pw) {
@@ -141,7 +146,7 @@ async function deriveKey(pw) {
   return crypto.subtle.deriveKey({ name: "PBKDF2", salt: ub(SEALED.s), iterations: SEALED.n, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
 }
 function applyData(data) {
-  Object.keys(data).forEach(id => { const L0 = LESSONS[id]; if (!L0) return; L0.text = data[id].text; (L0.cards || []).forEach((c, k) => { if (data[id].img[k]) c.img = data[id].img[k]; }); });
+  Object.keys(data).forEach(id => { const L0 = LESSONS[id]; if (!L0) return; L0.text = data[id].text; (L0.cards || []).forEach((c, k) => { if (data[id].img[k]) c.img = data[id].img[k]; }); if (data[id].xread && L0.xread) L0.xread.paras = data[id].xread; });
 }
 async function openWithKey(key) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub(SEALED.i) }, key, ub(SEALED.c));
@@ -149,7 +154,7 @@ async function openWithKey(key) {
   if (page() === "lesson") render();
 }
 function relock() {
-  Object.keys(PLACEHOLDER).forEach(id => { const L0 = LESSONS[id]; L0.text = PLACEHOLDER[id].text.slice(); (L0.cards || []).forEach((c, k) => c.img = PLACEHOLDER[id].img[k]); });
+  Object.keys(PLACEHOLDER).forEach(id => { const L0 = LESSONS[id]; L0.text = PLACEHOLDER[id].text.slice(); (L0.cards || []).forEach((c, k) => c.img = PLACEHOLDER[id].img[k]); if (PLACEHOLDER[id].xread) L0.xread.paras = PLACEHOLDER[id].xread; });
   UNLOCKED = false; try { sessionStorage.removeItem("kwkey"); } catch (e) {}
   paintLockBtn(); if (page() === "lesson") render();
 }
