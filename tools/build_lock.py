@@ -266,7 +266,7 @@ if (page() === "home") renderHome(); if (page() === "guide") renderGuide();
   if (saved) crypto.subtle.importKey("raw", ub(saved), "AES-GCM", true, ["decrypt"]).then(openWithKey).catch(() => {});
 })();
 </script>
-""".replace("__SEALED__", json.dumps(sealed)).replace("__TEST__", "true" if TEST else "false").replace("__SHEETS__", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sheets.json"), encoding="utf-8").read()).replace("/*__MSGJS__*/", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "msg_inject.js"), encoding="utf-8").read())
+""".replace("__SEALED__", json.dumps(sealed)).replace("__TEST__", "true" if TEST else "false").replace("__SHEETS__", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sheets_test.json" if TEST and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sheets_test.json")) else "sheets.json"), encoding="utf-8").read()).replace("/*__MSGJS__*/", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "msg_inject.js"), encoding="utf-8").read())
 lock_js += "<script id=\"ttsjs\">\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts_inject.js"), encoding="utf-8").read() + "\n</script>\n"
 
 
