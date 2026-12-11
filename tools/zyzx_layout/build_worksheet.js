@@ -158,15 +158,18 @@ function wordsVertical(words, target, show, key) {
 }
 
 // ---------- 一、部件帶字 ----------
-const groupWidth = (g) => g.chars.length * UNIT + (g.chars.length - 1) * GAP;
+function unitOf(g) { const n = g.chars.length; return n > 4 ? Math.floor((CONTENT_W - (n - 1) * GAP) / n) - 40 : UNIT; }
+const groupWidth = (g) => g.chars.length * unitOf(g) + (g.chars.length - 1) * GAP;
 
 function shapeGroupTable(g, key) {
   const n = g.chars.length;
+  // 一組超過四個字時，縮小每個字的欄寬（字格大小不變），讓整組排在同一列
+  const UNIT = unitOf(g), PAD_L = Math.round((UNIT - GRID - ZY_W) / 2), PAD_R = UNIT - GRID - ZY_W - PAD_L;
   const cols = [];
   g.chars.forEach((_, i) => { cols.push(PAD_L, HALF, GRID - HALF, ZY_W, PAD_R); if (i < n - 1) cols.push(GAP); });
   const totalW = cols.reduce((a, b) => a + b, 0);
   const rows = [];
-  const pad = (w, o = {}) => cell(emptyP(), { w, ...o });
+  const pad = (w, o = {}) => cell(emptyP(), { w, margins: { top: 0, bottom: 0, left: 0, right: 0 }, ...o });
 
   rows.push(new TableRow({
     height: { value: mm(10), rule: HeightRule.EXACT },
