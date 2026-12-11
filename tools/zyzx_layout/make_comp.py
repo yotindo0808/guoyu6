@@ -38,6 +38,21 @@ for c in sorted(comps):
                 d.text((220, 220), c, font=font, fill=col, anchor='mm', stroke_width=sw, stroke_fill=col)
                 name = f'U{ord(c):X}_{tag}.png'; img.save('comp_img/' + name); idx[c][tag] = name
             print('image', c, os.path.basename(fp)); break
+# 上下分開的部件（例：衷、哀、衰中間夾著其他部件的「衣」）：compSplit 指定部件與切開的位置（0～1，從上往下）
+for c, cut in (D.get('compSplit') or {}).items():
+    font = ImageFont.truetype(IANSUI, 360)
+    base = Image.new('RGBA', (440, 440), (0, 0, 0, 0))
+    idx[c] = {}
+    for tag, col, sw in [('k', (0, 0, 0, 255), 0), ('r', (192, 0, 0, 255), 8)]:
+        g = base.copy(); ImageDraw.Draw(g).text((220, 220), c, font=font, fill=col, anchor='mm', stroke_width=sw, stroke_fill=col)
+        bb = g.getbbox(); y = int(bb[1] + (bb[3] - bb[1]) * cut); gap = 120
+        top, bot = g.crop((0, 0, 440, y)), g.crop((0, y, 440, 440))
+        out = Image.new('RGBA', (440, 440 + gap), (0, 0, 0, 0)); out.paste(top, (0, 0)); out.paste(bot, (0, y + gap))
+        d = ImageDraw.Draw(out); d.rectangle((150, y + 15, 290, y + gap - 15), outline=(150, 150, 150, 255), width=6)
+        out = out.crop(out.getbbox()); w, h = out.size; side = max(w, h) + 20
+        sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(out, ((side - w) // 2, (side - h) // 2))
+        name = f'U{ord(c):X}_split_{tag}.png'; sq.save('comp_img/' + name); idx[c][tag] = name
+    print('split image', c)
 json.dump(idx, open('comp_img/index.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 多音字檢查（ㄅ注音芫荽預設讀音＝讀音表第一個）

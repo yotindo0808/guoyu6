@@ -514,11 +514,12 @@ function buildClass(key) {
   ch.push(para(run(''), { after: 120 }));
   ch.push(sectionTitle('二、多音字', '看語詞判斷讀音，在粗體字右邊的方格寫出注音。'));
   polyRows(key).forEach((x) => ch.push(x));
-  ch.push(newPage());
+  if (DATA.expandSameColumn) ch.push(para(run(''), { after: 0, line: 120 })); else ch.push(newPage());  // expandSameColumn：多音字跨頁時，部件擴充接在同一頁
   ch.push(sectionTitle('三、部件擴充', '同一個部件換上其他部首，還能組成哪些字？寫出國字和注音。'));
-  ch.push(para(run(''), { after: 80 }));
+  if (!DATA.expandSameColumn) ch.push(para(run(''), { after: 80 }));
+  if (key && DATA.expandSameColumn) ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED })));
   expandBlocks(key).forEach((x) => ch.push(x));
-  if (key) ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED })));
+  if (key && !DATA.expandSameColumn) ch.push(para(run('紅字為參考答案，學生寫出其他正確的字也算對。', { size: PT(12), color: RED })));
   return docOf(ch);
 }
 
