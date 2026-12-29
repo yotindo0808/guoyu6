@@ -91,9 +91,7 @@
   },
   "zy": {
    "pdf": "sheets/10/zy.pdf",
-   "tpdf": "sheets/10/zy_teacher.pdf",
-   "doc": "sheets/10/zy.pptx",
-   "tdoc": "sheets/10/zy_teacher.pptx"
+   "tpdf": "sheets/10/zy_teacher.pdf"
   }
  },
  "11": {
@@ -123,9 +121,7 @@
   },
   "zy": {
    "pdf": "sheets/11/zy.pdf",
-   "tpdf": "sheets/11/zy_teacher.pdf",
-   "doc": "sheets/11/zy.pptx",
-   "tdoc": "sheets/11/zy_teacher.pptx"
+   "tpdf": "sheets/11/zy_teacher.pdf"
   }
  },
  "12": {
@@ -155,9 +151,7 @@
   },
   "zy": {
    "pdf": "sheets/12/zy.pdf",
-   "tpdf": "sheets/12/zy_teacher.pdf",
-   "doc": "sheets/12/zy.pptx",
-   "tdoc": "sheets/12/zy_teacher.pptx"
+   "tpdf": "sheets/12/zy_teacher.pdf"
   }
  }
 }
