@@ -88,6 +88,12 @@
    "tpdf": "sheets/10/zxp_teacher.pdf",
    "doc": "sheets/10/zxp.docx",
    "tdoc": "sheets/10/zxp_teacher.docx"
+  },
+  "zy": {
+   "pdf": "sheets/zy/zy.pdf",
+   "tpdf": "sheets/zy/zy_teacher.pdf",
+   "doc": "sheets/zy/zy.docx",
+   "tdoc": "sheets/zy/zy_teacher.docx"
   }
  },
  "11": {
@@ -114,6 +120,12 @@
    "tpdf": "sheets/11/zxp_teacher.pdf",
    "doc": "sheets/11/zxp.docx",
    "tdoc": "sheets/11/zxp_teacher.docx"
+  },
+  "zy": {
+   "pdf": "sheets/zy/zy.pdf",
+   "tpdf": "sheets/zy/zy_teacher.pdf",
+   "doc": "sheets/zy/zy.docx",
+   "tdoc": "sheets/zy/zy_teacher.docx"
   }
  },
  "12": {
@@ -140,6 +152,12 @@
    "tpdf": "sheets/12/zxp_teacher.pdf",
    "doc": "sheets/12/zxp.docx",
    "tdoc": "sheets/12/zxp_teacher.docx"
+  },
+  "zy": {
+   "pdf": "sheets/zy/zy.pdf",
+   "tpdf": "sheets/zy/zy_teacher.pdf",
+   "doc": "sheets/zy/zy.docx",
+   "tdoc": "sheets/zy/zy_teacher.docx"
   }
  }
 }
