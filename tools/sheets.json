@@ -90,10 +90,10 @@
    "tdoc": "sheets/10/zxp_teacher.docx"
   },
   "zy": {
-   "pdf": "sheets/zy/zy.pdf",
-   "tpdf": "sheets/zy/zy_teacher.pdf",
-   "doc": "sheets/zy/zy.docx",
-   "tdoc": "sheets/zy/zy_teacher.docx"
+   "pdf": "sheets/10/zy.pdf",
+   "tpdf": "sheets/10/zy_teacher.pdf",
+   "doc": "sheets/10/zy.pptx",
+   "tdoc": "sheets/10/zy_teacher.pptx"
   }
  },
  "11": {
@@ -122,10 +122,10 @@
    "tdoc": "sheets/11/zxp_teacher.docx"
   },
   "zy": {
-   "pdf": "sheets/zy/zy.pdf",
-   "tpdf": "sheets/zy/zy_teacher.pdf",
-   "doc": "sheets/zy/zy.docx",
-   "tdoc": "sheets/zy/zy_teacher.docx"
+   "pdf": "sheets/11/zy.pdf",
+   "tpdf": "sheets/11/zy_teacher.pdf",
+   "doc": "sheets/11/zy.pptx",
+   "tdoc": "sheets/11/zy_teacher.pptx"
   }
  },
  "12": {
@@ -154,10 +154,10 @@
    "tdoc": "sheets/12/zxp_teacher.docx"
   },
   "zy": {
-   "pdf": "sheets/zy/zy.pdf",
-   "tpdf": "sheets/zy/zy_teacher.pdf",
-   "doc": "sheets/zy/zy.docx",
-   "tdoc": "sheets/zy/zy_teacher.docx"
+   "pdf": "sheets/12/zy.pdf",
+   "tpdf": "sheets/12/zy_teacher.pdf",
+   "doc": "sheets/12/zy.pptx",
+   "tdoc": "sheets/12/zy_teacher.pptx"
   }
  }
 }
