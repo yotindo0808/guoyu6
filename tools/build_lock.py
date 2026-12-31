@@ -206,9 +206,9 @@ tabB5 = function (body) {
         x.tpdf ? link(x.tpdf, "PDF", `${no}_${n}_教師版.pdf`) : (x.tWip ? wip : "—"),
         [link(x.doc, x.doc && x.doc.endsWith(".pptx") ? "PowerPoint" : "Word", `${no}_${n}${x.doc ? x.doc.slice(x.doc.lastIndexOf(".")) : ""}`),
          link(x.tdoc, x.tdoc && x.tdoc.endsWith(".pptx") ? "教師版 PowerPoint" : "教師版 Word", `${no}_${n}_教師版${x.tdoc ? x.tdoc.slice(x.tdoc.lastIndexOf(".")) : ""}`)].filter(Boolean).join(" ") || "—"); };
-    wrap.innerHTML = `<table class="ttable"><thead><tr><th>學習單</th><th>紙張</th><th>學生版</th><th>教師版</th><th>可編輯檔</th></tr></thead><tbody>
+    wrap.innerHTML = `<table class="ttable"><thead><tr><th>學習單</th><th>紙張</th><th>學生版</th><th>教師版</th><th>可編輯檔</th></tr></thead><tbody>${S.review ? one("review", "期末重點整理（國字注音摺頁自我測驗）", "B5") : `
       ${LESSONS[id] && (LESSONS[id].cards || []).length ? '<tr><td>🔒 生字講義</td><td>B5</td><td><button type="button" class="btn solid shb" id="b5go">下載</button></td><td>—</td><td>—</td></tr>' : '<tr><td>🔒 生字講義</td><td>B5</td><td><span class="hint">網站做好這一課後提供</span></td><td>—</td><td>—</td></tr>'}
-      ${one("words", "詞語選詞填寫", "A4")}${one("zx", S.zxp ? "字音字形學習單（上課用）" : "字音字形講義", "B5")}${S.zxp ? one("zxp", "字音字形綜合練習", "B5") : ""}${one("jx", "句型練習單（直書）", "B5")}${S.zy ? one("zy", "照樣寫短語．照樣造句（直書）", "B5") : ""}</tbody></table>`;
+      ${one("words", "詞語選詞填寫", "A4")}${one("zx", S.zxp ? "字音字形學習單（上課用）" : "字音字形講義", "B5")}${S.zxp ? one("zxp", "字音字形綜合練習", "B5") : ""}${one("jx", "句型練習單（直書）", "B5")}${S.zy ? one("zy", "照樣寫短語．照樣造句（直書）", "B5") : ""}`}</tbody></table>`;
     const bg = wrap.querySelector("#b5go"); if (bg) bg.onclick = () => { L = LESSONS[sel.value]; openPrint(); };
   };
   sel.onchange = draw; draw();

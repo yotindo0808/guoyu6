@@ -153,5 +153,10 @@
    "pdf": "sheets/12/zy.pdf",
    "tpdf": "sheets/12/zy_teacher.pdf"
   }
+ },
+ "fin": {
+  "review": {
+   "pdf": "sheets/fin/review.pdf"
+  }
  }
 }
